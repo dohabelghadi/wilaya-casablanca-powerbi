@@ -1,0 +1,240 @@
+{
+  "scope": "Independent workbook-only recalculation; no Power BI runtime execution",
+  "source_workbooks": 15,
+  "checks_passed": 24,
+  "checks_total": 24,
+  "checks": [
+    {
+      "indicator": "Nombre courriers",
+      "expected": 7186,
+      "actual": 7186,
+      "pass": true
+    },
+    {
+      "indicator": "Courriers entrants",
+      "expected": 5138,
+      "actual": 5138,
+      "pass": true
+    },
+    {
+      "indicator": "Courriers en instance",
+      "expected": 344,
+      "actual": 344,
+      "pass": true
+    },
+    {
+      "indicator": "Taux instances (%)",
+      "expected": 6.7,
+      "actual": 6.7,
+      "pass": true
+    },
+    {
+      "indicator": "Délai moyen courrier (j)",
+      "expected": 11.3,
+      "actual": 11.3,
+      "pass": true
+    },
+    {
+      "indicator": "Réclamations reçues",
+      "expected": 5662,
+      "actual": 5662,
+      "pass": true
+    },
+    {
+      "indicator": "Réclamations en cours",
+      "expected": 256,
+      "actual": 256,
+      "pass": true
+    },
+    {
+      "indicator": "Réclamations traitées",
+      "expected": 5406,
+      "actual": 5406,
+      "pass": true
+    },
+    {
+      "indicator": "Taux de traitement (%)",
+      "expected": 95.5,
+      "actual": 95.5,
+      "pass": true
+    },
+    {
+      "indicator": "Délai moyen réclamations (j)",
+      "expected": 12.1,
+      "actual": 12.1,
+      "pass": true
+    },
+    {
+      "indicator": "Part portail Chikaya (%)",
+      "expected": 45.3,
+      "actual": 45.3,
+      "pass": true
+    },
+    {
+      "indicator": "Nombre projets",
+      "expected": 120,
+      "actual": 120,
+      "pass": true
+    },
+    {
+      "indicator": "Budget prévu (MDH)",
+      "expected": 2259.0,
+      "actual": 2259.0,
+      "pass": true
+    },
+    {
+      "indicator": "Montant engagé (MDH)",
+      "expected": 1775.6,
+      "actual": 1775.6,
+      "pass": true
+    },
+    {
+      "indicator": "Taux engagement (%)",
+      "expected": 78.6,
+      "actual": 78.6,
+      "pass": true
+    },
+    {
+      "indicator": "Projets en retard",
+      "expected": 26,
+      "actual": 26,
+      "pass": true
+    },
+    {
+      "indicator": "Budget projets retard (MDH)",
+      "expected": 571.4,
+      "actual": 571.4,
+      "pass": true
+    },
+    {
+      "indicator": "Avancement moyen (%)",
+      "expected": 79.0,
+      "actual": 79,
+      "pass": true
+    },
+    {
+      "indicator": "Projets achevés",
+      "expected": 48,
+      "actual": 48,
+      "pass": true
+    },
+    {
+      "indicator": "Projets en cours",
+      "expected": 46,
+      "actual": 46,
+      "pass": true
+    },
+    {
+      "indicator": "Alerte instances",
+      "expected": "alerte",
+      "actual": "alerte",
+      "pass": true
+    },
+    {
+      "indicator": "Alerte délai courrier",
+      "expected": "alerte",
+      "actual": "alerte",
+      "pass": true
+    },
+    {
+      "indicator": "Alerte traitement",
+      "expected": "OK",
+      "actual": "OK",
+      "pass": true
+    },
+    {
+      "indicator": "Alerte projets",
+      "expected": "alerte",
+      "actual": "alerte",
+      "pass": true
+    }
+  ],
+  "source_quality": {
+    "raw_letters": 7231,
+    "unique_letters": 7186,
+    "identical_duplicates_removed": 45,
+    "letter_registered_dates_text": 503,
+    "complaints": 5662,
+    "monthly_file_rows": {
+      "Reclamations_2025_01_Janvier.xlsx": 532,
+      "Reclamations_2025_02_Fevrier.xlsx": 449,
+      "Reclamations_2025_03_Mars.xlsx": 401,
+      "Reclamations_2025_04_Avril.xlsx": 442,
+      "Reclamations_2025_05_Mai.xlsx": 519,
+      "Reclamations_2025_06_Juin.xlsx": 509,
+      "Reclamations_2025_07_Juillet.xlsx": 394,
+      "Reclamations_2025_08_Aout.xlsx": 496,
+      "Reclamations_2025_09_Septembre.xlsx": 403,
+      "Reclamations_2025_10_Octobre.xlsx": 430,
+      "Reclamations_2025_11_Novembre.xlsx": 512,
+      "Reclamations_2025_12_Decembre.xlsx": 575
+    },
+    "complaints_unknown_prefecture": 113,
+    "complaints_unknown_category": 85,
+    "complaints_unknown_channel": 57,
+    "projects": 120,
+    "quarterly_observations": 773,
+    "quarterly_missing": 187,
+    "dimension_key_checks": {
+      "courriers_services": true,
+      "reclamations_services": true,
+      "reclamations_prefectures": true,
+      "reclamations_categories": true,
+      "projets_services": true,
+      "projets_prefectures": true,
+      "projets_sectors": true,
+      "calendar_courriers": true,
+      "calendar_reclamations": true
+    },
+    "exact_mean_letter_delay_days": 11.305753,
+    "exact_mean_complaint_delay_days": 12.081391,
+    "channels": {
+      "Bureau d'accueil": 1370,
+      "Portail Chikaya": 2567,
+      "Autres canaux": 1037,
+      "Courrier": 688
+    },
+    "quarterly_progress": {
+      "2024-T1": {
+        "observations": 49,
+        "mean_progress_pct": 23.0612,
+        "zero_observations": 2
+      },
+      "2024-T2": {
+        "observations": 66,
+        "mean_progress_pct": 28.9394,
+        "zero_observations": 5
+      },
+      "2024-T3": {
+        "observations": 79,
+        "mean_progress_pct": 36.8987,
+        "zero_observations": 3
+      },
+      "2024-T4": {
+        "observations": 99,
+        "mean_progress_pct": 41.5152,
+        "zero_observations": 2
+      },
+      "2025-T1": {
+        "observations": 120,
+        "mean_progress_pct": 46.0417,
+        "zero_observations": 4
+      },
+      "2025-T2": {
+        "observations": 120,
+        "mean_progress_pct": 58.7083,
+        "zero_observations": 0
+      },
+      "2025-T3": {
+        "observations": 120,
+        "mean_progress_pct": 69.8333,
+        "zero_observations": 0
+      },
+      "2025-T4": {
+        "observations": 120,
+        "mean_progress_pct": 79,
+        "zero_observations": 0
+      }
+    }
+  }
+}

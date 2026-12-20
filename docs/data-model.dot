@@ -1,0 +1,30 @@
+digraph Model {
+  graph [rankdir=TB bgcolor="#FFFFFF" pad=.26 nodesep=.42 ranksep=.95 fontname="DejaVu Sans" fontsize=17 labeljust=l labelloc=t label="DIMENSIONAL CONSTELLATION  |  Power BI semantic model\nDocumented relationship design · filter direction from 1 to many" dpi=180 splines=polyline];
+  node [shape=box style="rounded,filled" fontname="DejaVu Sans" fontsize=11 margin="0.14,0.12" color="#A8C7C7" fillcolor="#E2F1EF" fontcolor="#183447"];
+  edge [color="#63838C" arrowsize=.65 fontname="DejaVu Sans" fontsize=9 penwidth=1.1];
+  cal [label="Calendrier (731)\nPK Date\nAnnée · Mois · Trimestre"];
+  svc [label="DimServices (10)\nPK Code service\nService · Pôle"];
+  cat [label="DimCategories (10)\nKey Catégorie\nIncludes CAT00"];
+  pref [label="DimPrefectures (9)\nKey Préfecture\nIncludes PA00"];
+  sec [label="DimSecteurs (9)\nPK Secteur"];
+  {rank=same;cal;svc;cat;pref;sec;}
+  node [fillcolor="#E4EDFA" color="#A6BBD7"];
+  mail [label="Courriers (7,186)\nPK N° d’ordre\nDate d'enregistrement · Code service\nSens · Statut · Délai réponse"];
+  rec [label="Reclamations (5,662)\nPK N° réclamation\nDate de dépôt · Service traitant\nPréfecture · Catégorie · Canal"];
+  proj [label="Projets (120)\nPK Code projet\nService suiveur · Préfecture · Secteur\nBudget · Statut · Avancement"];
+  hist [label="SuiviProjets (773)\nGrain: Code projet × Trimestre\nAvancement (%)"];
+  m [label="Mesures\nDisconnected technical table\n48 DAX measures documented" fillcolor="#FFF4DF" color="#D9BC82"];
+  {rank=same;mail;rec;proj;}
+  {rank=same;m;hist;}
+  cal->mail [label="1:*  date"];
+  cal->rec [label="1:*  date"];
+  svc->mail [label="1:*  service"];
+  svc->rec [label="1:*  service"];
+  svc->proj [label="1:*  service"];
+  cat->rec [label="1:*  category"];
+  pref->rec [label="1:*  prefecture"];
+  pref->proj [label="1:*  prefecture"];
+  sec->proj [label="1:*  sector"];
+  proj->hist [label="1:*  project"];
+  mail->m [style=invis];rec->m [style=invis];
+}

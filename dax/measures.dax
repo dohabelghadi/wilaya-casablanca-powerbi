@@ -1,0 +1,164 @@
+// 48 measures transcribed from the original report. Create each separately.
+
+Nombre courriers =
+COUNTROWS(Courriers)
+
+Courriers entrants =
+CALCULATE([Nombre courriers], Courriers[Sens] = "Entrant")
+
+Courriers sortants =
+CALCULATE([Nombre courriers], Courriers[Sens] = "Sortant")
+
+Courriers en instance =
+CALCULATE([Nombre courriers], Courriers[Sens] = "Entrant",
+    Courriers[Statut] = "En instance")
+
+Taux instances =
+DIVIDE([Courriers en instance], [Courriers entrants], 0)
+
+Délai moyen courrier =
+CALCULATE(AVERAGE(Courriers[Délai réponse]),
+    Courriers[Sens] = "Entrant", Courriers[Statut] = "Traité")
+
+Courriers traités =
+CALCULATE([Nombre courriers], Courriers[Sens] = "Entrant",
+    Courriers[Statut] = "Traité")
+
+Réclamations reçues =
+COUNTROWS(Reclamations)
+
+Réclamations en cours =
+CALCULATE([Réclamations reçues], Reclamations[Suite donnée] = "En cours")
+
+Réclamations traitées =
+[Réclamations reçues] - [Réclamations en cours]
+
+Taux de traitement =
+DIVIDE([Réclamations traitées], [Réclamations reçues], 0)
+
+Délai moyen réclamations =
+AVERAGE(Reclamations[Délai réponse])
+
+Part portail Chikaya =
+DIVIDE(CALCULATE([Réclamations reçues],
+    Reclamations[Canal regroupé] = "Portail Chikaya"),
+    [Réclamations reçues], 0)
+
+Part canal =
+DIVIDE([Réclamations reçues],
+    CALCULATE([Réclamations reçues],
+        ALLSELECTED(Reclamations[Canal regroupé])), 0)
+
+Nombre projets = DISTINCTCOUNT(Projets[Code projet])
+
+Budget prévu = SUM(Projets[Budget prévu (MDH)])
+
+Montant engagé = SUM(Projets[Montant engagé (MDH)])
+
+Taux engagement = DIVIDE([Montant engagé], [Budget prévu], 0)
+
+Projets en retard =
+CALCULATE([Nombre projets], Projets[Statut au 31/12/2025] = "En retard")
+
+Budget projets retard =
+CALCULATE([Budget prévu], Projets[Statut au 31/12/2025] = "En retard")
+
+Avancement moyen = DIVIDE(AVERAGE(Projets[Avancement 2025-T4 (%)]), 100)
+
+Avancement trimestriel = DIVIDE(AVERAGE(SuiviProjets[Avancement (%)]), 100)
+
+Projets achevés =
+CALCULATE([Nombre projets], Projets[Statut au 31/12/2025] = "Achevé")
+
+Projets en cours =
+CALCULATE([Nombre projets], Projets[Statut au 31/12/2025] = "En cours")
+
+Alerte instances =
+IF([Courriers en instance] > 300, "▲ alerte", "● OK")
+
+Couleur instances =
+IF([Courriers en instance] > 300, "#C0392B", "#2E7D32")
+
+Alerte délai courrier =
+IF([Délai moyen courrier] > 10, "▲ alerte", "● OK")
+
+Couleur délai courrier =
+IF([Délai moyen courrier] > 10, "#C0392B", "#2E7D32")
+
+Alerte traitement =
+IF([Taux de traitement] < 0.95, "▲ alerte", "● OK")
+
+Couleur traitement =
+IF([Taux de traitement] < 0.95, "#C0392B", "#2E7D32")
+
+Alerte projets =
+IF([Projets en retard] > 20, "▲ alerte", "● OK")
+
+Couleur projets =
+IF([Projets en retard] > 20, "#C0392B", "#2E7D32")
+
+Couleur préfecture =
+VAR Rang = RANKX(ALLSELECTED(DimPrefectures[Préfecture d'arrondissement]),
+    [Réclamations reçues], , DESC, DENSE)
+RETURN SWITCH(TRUE(),
+    SELECTEDVALUE(DimPrefectures[Préfecture d'arrondissement])
+        = "Non renseignée", "#DDE0E2",
+    Rang = 1, "#2D6675", "#B4BFC3")
+
+Couleur catégorie =
+VAR Rang = RANKX(ALLSELECTED(DimCategories[Catégorie]),
+    [Réclamations reçues], , DESC, DENSE)
+RETURN SWITCH(TRUE(),
+    SELECTEDVALUE(DimCategories[Catégorie]) = "Non renseignée", "#DDE0E2",
+    Rang <= 2, "#2D6675", "#B4BFC3")
+
+Couleur service instances =
+VAR Rang = RANKX(ALLSELECTED(DimServices[Code service]),
+    [Courriers en instance], , DESC, DENSE)
+RETURN IF(Rang = 1, "#2D6675", "#B4BFC3")
+
+Couleur préfecture retard =
+VAR Rang = RANKX(ALLSELECTED(DimPrefectures[Préfecture d'arrondissement]),
+    [Projets en retard], , DESC, DENSE)
+RETURN IF(Rang = 1, "#2D6675", "#B4BFC3")
+
+Couleur délai réclamations =
+IF([Délai moyen réclamations] >= 14, "#C0392B", "#777777")
+
+Couleur engagement =
+IF([Taux engagement] < 0.70, "#E39135", "#2D6675")
+
+Couleur statut =
+SWITCH(SELECTEDVALUE(Projets[Statut au 31/12/2025]),
+    "Achevé", "#2E7D32", "En cours", "#2D6675",
+    "En retard", "#C0392B", "#B4BFC3")
+
+Couleur avancement =
+IF([Avancement moyen] < 0.70, "#C0392B", "#242931")
+
+Sous titre instances =
+FORMAT([Taux instances], "0.0 %", "fr-FR") & " des entrants · seuil 300"
+
+Sous titre réclamations =
+FORMAT(DISTINCTCOUNT(Reclamations[Source.Name]), "0")
+    & " fichiers mensuels réunis"
+
+Sous titre traitement =
+FORMAT([Réclamations en cours], "#,0", "fr-FR")
+    & " réclamations encore en cours"
+
+Sous titre budget = FORMAT([Nombre projets], "#,0", "fr-FR") & " projets"
+
+Sous titre projets retard =
+FORMAT([Budget projets retard], "#,0.0", "fr-FR")
+    & " MDH de budget concerné"
+
+Sous titre engagement =
+FORMAT([Montant engagé], "#,0.0", "fr-FR") & " sur "
+    & FORMAT([Budget prévu], "#,0.0", "fr-FR") & " MDH"
+
+Sous titre retard synthèse =
+"sur " & FORMAT([Nombre projets], "0") & " projets · seuil 20"
+
+Sous titre traitement synthèse =
+FORMAT([Réclamations reçues], "#,0", "fr-FR") & " en 2025 · seuil 95 %"

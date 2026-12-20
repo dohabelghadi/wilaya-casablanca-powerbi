@@ -1,0 +1,13 @@
+// Create each separately with Modeling > New table.
+Calendrier =
+ADDCOLUMNS(
+    CALENDAR(DATE(2024, 1, 1), DATE(2025, 12, 31)),
+    "Année", YEAR([Date]),
+    "Mois", FORMAT([Date], "mmm", "fr-FR"),
+    "NumMois", MONTH([Date]),
+    "Année Mois", FORMAT([Date], "yyyy-MM"),
+    "Trimestre", YEAR([Date]) & "-T" & QUARTER([Date])
+)
+
+// Equivalent technical one-row holder; hide the Support column.
+Mesures = ROW("Support", 1)

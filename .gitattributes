@@ -1,0 +1,8 @@
+*.pbix binary
+*.xlsx binary
+*.pdf binary
+*.png binary
+*.py text eol=lf
+*.dax text eol=lf
+*.pq text eol=lf
+*.md text eol=lf

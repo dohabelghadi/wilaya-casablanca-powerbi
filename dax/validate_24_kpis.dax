@@ -1,0 +1,75 @@
+EVALUATE
+UNION(
+    ROW("Indicateur", "01 - Nombre courriers",
+        "Résultat", FORMAT([Nombre courriers], "#,0", "fr-FR")),
+
+    ROW("Indicateur", "02 - Courriers entrants",
+        "Résultat", FORMAT([Courriers entrants], "#,0", "fr-FR")),
+
+    ROW("Indicateur", "03 - Courriers en instance",
+        "Résultat", FORMAT([Courriers en instance], "#,0", "fr-FR")),
+
+    ROW("Indicateur", "04 - Taux instances",
+        "Résultat", FORMAT([Taux instances], "0.0 %", "fr-FR")),
+
+    ROW("Indicateur", "05 - Délai moyen courrier",
+        "Résultat", FORMAT([Délai moyen courrier], "0.0", "fr-FR")),
+
+    ROW("Indicateur", "06 - Réclamations reçues",
+        "Résultat", FORMAT([Réclamations reçues], "#,0", "fr-FR")),
+
+    ROW("Indicateur", "07 - Réclamations en cours",
+        "Résultat", FORMAT([Réclamations en cours], "#,0", "fr-FR")),
+
+    ROW("Indicateur", "08 - Réclamations traitées",
+        "Résultat", FORMAT([Réclamations traitées], "#,0", "fr-FR")),
+
+    ROW("Indicateur", "09 - Taux de traitement",
+        "Résultat", FORMAT([Taux de traitement], "0.0 %", "fr-FR")),
+
+    ROW("Indicateur", "10 - Délai moyen réclamations",
+        "Résultat", FORMAT([Délai moyen réclamations], "0.0", "fr-FR")),
+
+    ROW("Indicateur", "11 - Part portail Chikaya",
+        "Résultat", FORMAT([Part portail Chikaya], "0.0 %", "fr-FR")),
+
+    ROW("Indicateur", "12 - Nombre projets",
+        "Résultat", FORMAT([Nombre projets], "#,0", "fr-FR")),
+
+    ROW("Indicateur", "13 - Budget prévu",
+        "Résultat", FORMAT([Budget prévu], "#,##0.0", "fr-FR")),
+
+    ROW("Indicateur", "14 - Montant engagé",
+        "Résultat", FORMAT([Montant engagé], "#,##0.0", "fr-FR")),
+
+    ROW("Indicateur", "15 - Taux engagement",
+        "Résultat", FORMAT([Taux engagement], "0.0 %", "fr-FR")),
+
+    ROW("Indicateur", "16 - Projets en retard",
+        "Résultat", FORMAT([Projets en retard], "#,0", "fr-FR")),
+
+    ROW("Indicateur", "17 - Budget projets retard",
+        "Résultat", FORMAT([Budget projets retard], "#,##0.0", "fr-FR")),
+
+    ROW("Indicateur", "18 - Avancement moyen",
+        "Résultat", FORMAT([Avancement moyen], "0.0 %", "fr-FR")),
+
+    ROW("Indicateur", "19 - Projets achevés",
+        "Résultat", FORMAT([Projets achevés], "#,0", "fr-FR")),
+
+    ROW("Indicateur", "20 - Projets en cours",
+        "Résultat", FORMAT([Projets en cours], "#,0", "fr-FR")),
+
+    ROW("Indicateur", "21 - Alerte instances",
+        "Résultat", [Alerte instances]),
+
+    ROW("Indicateur", "22 - Alerte délai courrier",
+        "Résultat", [Alerte délai courrier]),
+
+    ROW("Indicateur", "23 - Alerte traitement",
+        "Résultat", [Alerte traitement]),
+
+    ROW("Indicateur", "24 - Alerte projets",
+        "Résultat", [Alerte projets])
+)
+ORDER BY [Indicateur]
